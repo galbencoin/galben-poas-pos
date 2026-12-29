@@ -28,7 +28,7 @@ func ReleaseHeight(height uint64) (uint64, error) {
 
 func ReleaseAfter(height, lock uint64) (uint64, error) {
 	if height == 0 || lock == 0 || height > math.MaxUint64-lock {
-		return 0, errors.New("invalid stake height")
+		return 0, errors.New("invalid stake height or lock")
 	}
 	return height + lock, nil
 }

@@ -1,3 +1,5 @@
+// Required stake and release heights.
+
 package pos
 
 import (

@@ -1,5 +1,8 @@
 package pos
 
+// Stake rules compiled into the node. Experimental test networks can replace
+// the activation height and the lock through the functions with explicit
+// values.
 const (
 	// First block height at which stake is mandatory.
 	StakeActivationHeight = 11

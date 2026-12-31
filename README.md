@@ -28,12 +28,10 @@ A deposit included at height H can be reused from height H + 1.
 
 | Function | Purpose |
 | --- | --- |
-| `RequiredStake(height)` | Minimum stake with the compiled activation height |
 | `RequiredStakeFrom(height, activation)` | Minimum stake with an explicit activation height |
-| `ReleaseHeight(height)` | First height at which a deposit can be reused |
-| `ReleaseAfter(height, lock)` | Release height with an explicit lock duration |
+| `ReleaseAfter(height, lock)` | First height at which a deposit can be reused, with an explicit lock duration |
 
-The variants with explicit values support experimental testnet rules. `ReleaseAfter` rejects height zero, a zero lock and results that exceed uint64.
+The compiled values are `StakeActivationHeight` and `StakeLockBlocks`. Experimental testnet rules can pass others. `ReleaseAfter` rejects height zero, a zero lock and results that exceed uint64.
 
 This module only calculates amounts and heights. `galben-state` checks the deposits, their single source address and their funding.
 
@@ -70,11 +68,11 @@ import (
 
 func Example() {
 	for _, height := range []uint64{10, 11, 105_120} {
-		stake, err := pos.RequiredStake(height)
+		stake, err := pos.RequiredStakeFrom(height, pos.StakeActivationHeight)
 		if err != nil {
 			panic(err)
 		}
-		release, _ := pos.ReleaseHeight(height)
+		release, _ := pos.ReleaseAfter(height, pos.StakeLockBlocks)
 		fmt.Println(height, stake, release)
 	}
 	// Output:

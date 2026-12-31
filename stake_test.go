@@ -9,15 +9,15 @@ import (
 
 func TestStake(t *testing.T) {
 	for h, want := range map[uint64]string{10: "0.00000000", 11: "5.00000000", 105120: "4.50000000", 2312640: "0.50000000"} {
-		got, err := RequiredStake(h)
+		got, err := RequiredStakeFrom(h, StakeActivationHeight)
 		if err != nil || got.String() != want {
 			t.Fatal(h, got, err)
 		}
-		if release, err := ReleaseHeight(h); err != nil || release != h+1 {
+		if release, err := ReleaseAfter(h, StakeLockBlocks); err != nil || release != h+1 {
 			t.Fatal(release, err)
 		}
 	}
-	if _, err := ReleaseHeight(math.MaxUint64); err == nil {
+	if _, err := ReleaseAfter(math.MaxUint64, StakeLockBlocks); err == nil {
 		t.Fatal("overflow")
 	}
 }
